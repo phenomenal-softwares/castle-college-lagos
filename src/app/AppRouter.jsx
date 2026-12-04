@@ -13,6 +13,7 @@ import ContactPage from '../pages/ContactPage/ContactPage'
 import PortalPage from '../pages/PortalPage/PortalPage'
 import PortalAccessPage from '../pages/PortalAccessPage/PortalAccessPage'
 import PortalDashboardPage from '../pages/PortalDashboardPage/PortalDashboardPage'
+import StudentDashboardPage from '../pages/StudentDashboardPage/StudentDashboardPage'
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage'
 import styles from './AppRouter.module.css'
 import '../styles/site.css'
@@ -41,7 +42,7 @@ function AppRouter() {
               <Route path="/portal/teacher" element={<PortalAccessPage role="teacher" title="Teacher Portal" />} />
               <Route path="/portal/parent" element={<PortalAccessPage role="parent" title="Parent Portal" />} />
               <Route path="/portal/admin" element={<PortalAccessPage role="admin" title="Admin Portal" />} />
-              <Route path="/portal/student/dashboard" element={<PortalDashboardPage role="student" />} />
+              <Route path="/portal/student/dashboard" element={<StudentDashboardPage />} />
               <Route path="/portal/teacher/dashboard" element={<PortalDashboardPage role="teacher" />} />
               <Route path="/portal/parent/dashboard" element={<PortalDashboardPage role="parent" />} />
               <Route path="/portal/admin/dashboard" element={<PortalDashboardPage role="admin" />} />

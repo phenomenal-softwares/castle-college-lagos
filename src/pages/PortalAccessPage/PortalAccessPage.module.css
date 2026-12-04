@@ -2,6 +2,99 @@
   min-width: 0;
 }
 
+.loginWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.loginCard {
+  width: min(100%, 500px);
+  padding: clamp(24px, 5vw, 42px);
+  background: var(--white);
+  border: 1px solid var(--soft-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
+}
+
+.loginIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: var(--white);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.loginCard h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.loginIntro {
+  margin: 12px 0 26px;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.loginField {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.loginField input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(20, 44, 53, 0.14);
+  border-radius: 14px;
+  background: var(--ivory);
+  color: var(--navy);
+  font: inherit;
+}
+
+.loginField input:focus {
+  outline: 2px solid rgba(23, 107, 104, 0.2);
+  border-color: var(--teal);
+}
+
+.loginButton {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 6px;
+}
+
+.demoNote {
+  margin: 16px 0;
+  color: var(--slate);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.backLink {
+  display: block;
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .page {
     animation: pageFadeIn 420ms ease both;
