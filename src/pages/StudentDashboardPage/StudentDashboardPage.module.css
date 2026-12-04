@@ -142,7 +142,7 @@
   font-weight: 800;
 }
 
-.sideNavigation > a:last-child {
+.sideNavigation > div:last-child > a {
   margin-top: 10px;
   border-top: 1px solid rgba(20, 44, 53, 0.08);
   border-radius: 0 0 12px 12px;

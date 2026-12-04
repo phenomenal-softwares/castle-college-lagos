@@ -38,8 +38,26 @@ export const studentData = {
     {
       name: "Chemistry",
       teacher: "Mr. Yusuf Hassan",
-      score: "81%",
-      progress: 81,
+      score: "61%",
+      progress: 61,
+    },
+    {
+      name: "Physics",
+      teacher: "Mr. Chinedu Obi",
+      score: "78%",
+      progress: 78,
+    },
+    {
+      name: "Further Mathematics",
+      teacher: "Mrs. Funke Adeyemi",
+      score: "80%",
+      progress: 80,
+    },
+    {
+      name: "Agricultural Science",
+      teacher: "Mr. Emeka Nwosu",
+      score: "55%",
+      progress: 55,
     },
   ],
   timetable: [

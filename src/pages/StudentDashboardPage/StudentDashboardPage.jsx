@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   FaArrowRight,
   FaBars,
@@ -49,6 +50,7 @@ function StudentPortalDashboard({ admissionNumber }) {
   const [activeSection, setActiveSection] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
   const [greeting, setGreeting] = useState(initialGreeting);
+  const shouldReduceMotion = useReducedMotion();
   const menuItems = [
     { id: "dashboard", label: "Dashboard", icon: FaHome },
     { id: "teachers", label: "My Teachers", icon: FaChalkboardTeacher },
@@ -142,30 +144,64 @@ function StudentPortalDashboard({ admissionNumber }) {
               id="student-portal-sidebar"
               className={styles.mobileSidebarTarget}
             >
-              {menuOpen ? (
-                <div className={styles.mobileSidebar}>
-                  <div className={styles.sidebarHeading}>
-                    <span>Student menu</span>
-                    <button
-                      type="button"
-                      className={styles.closeMenu}
-                      aria-label="Close menu"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <FaTimes aria-hidden="true" />
-                    </button>
-                  </div>
-                  <StudentNavigation
-                    menuItems={menuItems}
-                    activeSection={activeSection}
-                    onSelect={selectSection}
-                  />
-                </div>
-              ) : null}
+              <AnimatePresence>
+                {menuOpen ? (
+                  <motion.div
+                    className={styles.mobileSidebar}
+                    initial={{
+                      opacity: shouldReduceMotion ? 1 : 0,
+                      y: shouldReduceMotion ? 0 : -8,
+                    }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{
+                      opacity: shouldReduceMotion ? 1 : 0,
+                      y: shouldReduceMotion ? 0 : -8,
+                    }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.2,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <div className={styles.sidebarHeading}>
+                      <span>Student menu</span>
+                      <button
+                        type="button"
+                        className={styles.closeMenu}
+                        aria-label="Close menu"
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <FaTimes aria-hidden="true" />
+                      </button>
+                    </div>
+                    <StudentNavigation
+                      menuItems={menuItems}
+                      activeSection={activeSection}
+                      onSelect={selectSection}
+                    />
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </div>
 
-            {activeSection === "dashboard" ? (
-              <div className={styles.studentWrap}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeSection}
+                initial={{
+                  opacity: shouldReduceMotion ? 1 : 0,
+                  y: shouldReduceMotion ? 0 : 12,
+                }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{
+                  opacity: shouldReduceMotion ? 1 : 0,
+                  y: shouldReduceMotion ? 0 : -8,
+                }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.24,
+                  ease: "easeOut",
+                }}
+              >
+                {activeSection === "dashboard" ? (
+                  <div className={styles.studentWrap}>
                 <div className={styles.studentTopline}>
                   <div>
                     <p className="eyebrow">Your school snapshot</p>
@@ -342,16 +378,18 @@ function StudentPortalDashboard({ admissionNumber }) {
                   Student portal preview · {schoolData.name} ·{" "}
                   {studentData.session} academic session
                 </p>
-              </div>
-            ) : activeSection === "results" ? (
-              <StudentResults />
-            ) : activeSection === "teachers" ? (
-              <StudentTeachers />
-            ) : activeSection === "library" ? (
-              <StudentLibrary />
-            ) : (
-              <StudentAttendance />
-            )}
+                  </div>
+                ) : activeSection === "results" ? (
+                  <StudentResults />
+                ) : activeSection === "teachers" ? (
+                  <StudentTeachers />
+                ) : activeSection === "library" ? (
+                  <StudentLibrary />
+                ) : (
+                  <StudentAttendance />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </main>
         </div>
       </section>
@@ -360,29 +398,64 @@ function StudentPortalDashboard({ admissionNumber }) {
 }
 
 function StudentNavigation({ menuItems, activeSection, onSelect }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <nav className={styles.sideNavigation} aria-label="Student portal">
+    <motion.nav
+      className={styles.sideNavigation}
+      aria-label="Student portal"
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            delayChildren: shouldReduceMotion ? 0 : 0.12,
+            staggerChildren: shouldReduceMotion ? 0 : 0.055,
+          },
+        },
+      }}
+    >
       {menuItems.map(({ id, label, icon: Icon }) => (
-        <button
+        <motion.button
           type="button"
           key={id}
           className={`${styles.sideLink} ${activeSection === id ? styles.activeSideLink : ""}`}
           aria-current={activeSection === id ? "page" : undefined}
           onClick={() => onSelect(id)}
+          variants={{
+            hidden: {
+              opacity: shouldReduceMotion ? 1 : 0,
+              y: shouldReduceMotion ? 0 : 7,
+            },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
         >
           <Icon aria-hidden="true" />
           <span>{label}</span>
-        </button>
+        </motion.button>
       ))}
-      <Link
-        to="/portal/student"
-        className={styles.sideLink}
-        onClick={() => sessionStorage.removeItem("studentAdmissionNumber")}
+      <motion.div
+        variants={{
+          hidden: {
+            opacity: shouldReduceMotion ? 1 : 0,
+            y: shouldReduceMotion ? 0 : 7,
+          },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
       >
-        <FaSignOutAlt aria-hidden="true" />
-        <span>Logout</span>
-      </Link>
-    </nav>
+        <Link
+          to="/portal/student"
+          className={styles.sideLink}
+          onClick={() => sessionStorage.removeItem("studentAdmissionNumber")}
+        >
+          <FaSignOutAlt aria-hidden="true" />
+          <span>Logout</span>
+        </Link>
+      </motion.div>
+    </motion.nav>
   );
 }
 

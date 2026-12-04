@@ -16,28 +16,29 @@
   box-shadow: var(--shadow-soft);
 }
 
-.loginIcon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 24px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--navy), var(--teal));
-  color: var(--white);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.portalHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.logo {
+  border-radius: 50px;
 }
 
 .loginCard h2 {
   margin: 0;
+  text-align: center;
   color: var(--navy);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: clamp(2rem, 5vw, 2.7rem);
   line-height: 1.05;
 }
 
 .loginIntro {
+  text-align: center;
   margin: 12px 0 26px;
   color: var(--slate);
   line-height: 1.7;
@@ -102,6 +103,12 @@
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
