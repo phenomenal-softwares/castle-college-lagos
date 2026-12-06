@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FaArrowRight,
@@ -9,12 +9,18 @@ import {
   FaCheckCircle,
   FaClipboardCheck,
   FaCommentDots,
+  FaDownload,
+  FaSpinner,
   FaSignOutAlt,
   FaWallet,
 } from "react-icons/fa";
 import { motion, useReducedMotion } from "motion/react";
 import PageFrame from "../../components/PageFrame/PageFrame";
 import { studentData } from "../../data/studentData";
+import {
+  createResultsPdfBlob,
+  downloadResultsPdf,
+} from "../../utils/resultsPdf";
 
 import styles from "./ParentDashboardPage.module.css";
 
@@ -61,6 +67,10 @@ const overviewCards = [
 function ParentDashboardPage() {
   const shouldReduceMotion = useReducedMotion();
   const [parentPhotoFailed, setParentPhotoFailed] = useState(false);
+  const [isDownloadingResults, setIsDownloadingResults] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
+  const [resultsPdf, setResultsPdf] = useState(null);
+  const downloadInProgress = useRef(false);
   const hiddenY = shouldReduceMotion ? 0 : 12;
   const hiddenOpacity = shouldReduceMotion ? 1 : 0;
   const itemVariants = {
@@ -70,6 +80,54 @@ function ParentDashboardPage() {
       y: 0,
       transition: { duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" },
     },
+  };
+
+  useEffect(() => {
+    let active = true;
+
+    createResultsPdfBlob({
+      title: "Last Session Results",
+      studentName: studentData.fullName,
+      admissionNumber: studentData.admissionNumber,
+      className: studentData.className,
+      stream: studentData.stream,
+      session: "2025/2026",
+      terms: studentData.lastSessionResults,
+    })
+      .then((blob) => {
+        if (active) setResultsPdf(blob);
+      })
+      .catch((error) => {
+        console.error("Could not prepare parent results PDF.", error);
+        if (active) setDownloadError("The PDF could not be generated. Please try again.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleDownloadResults = () => {
+    if (downloadInProgress.current || !resultsPdf) return;
+
+    downloadInProgress.current = true;
+    setIsDownloadingResults(true);
+    setDownloadError("");
+
+    try {
+      downloadResultsPdf(
+        resultsPdf,
+        `${studentData.fullName}-last-session-results`,
+      );
+    } catch (error) {
+      console.error("Could not download parent results PDF.", error);
+      setDownloadError("The PDF could not be generated. Please try again.");
+    } finally {
+      window.setTimeout(() => {
+        downloadInProgress.current = false;
+        setIsDownloadingResults(false);
+      }, 1000);
+    }
   };
   const staggerVariants = {
     hidden: {},
@@ -146,6 +204,30 @@ function ParentDashboardPage() {
                   View academic progress
                   <FaArrowRight aria-hidden="true" />
                 </a>
+                <button
+                  type="button"
+                  className={styles.downloadButton}
+                  onClick={handleDownloadResults}
+                  disabled={!resultsPdf || isDownloadingResults}
+                  aria-busy={!resultsPdf || isDownloadingResults}
+                >
+                  {!resultsPdf || isDownloadingResults ? (
+                    <>
+                      <FaSpinner className={styles.downloadSpinner} aria-hidden="true" />
+                      Preparing PDF...
+                    </>
+                  ) : (
+                    <>
+                      <FaDownload aria-hidden="true" />
+                      Download Last Session Results
+                    </>
+                  )}
+                </button>
+                {downloadError ? (
+                  <span className={styles.downloadError} role="alert">
+                    {downloadError}
+                  </span>
+                ) : null}
                 <Link className={styles.signOut} to="/portal/parent">
                   <FaSignOutAlt aria-hidden="true" />
                   Sign out

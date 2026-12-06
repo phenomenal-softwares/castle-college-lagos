@@ -156,7 +156,8 @@
 
 .progressButton,
 .signOut,
-.contactLink {
+.contactLink,
+.downloadButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -166,6 +167,42 @@
   font-weight: 800;
   text-decoration: none;
   transition: transform 180ms ease, background 180ms ease;
+}
+
+.downloadButton {
+  border: 0;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.downloadButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.downloadButton:disabled {
+  background: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.68);
+  cursor: wait;
+  box-shadow: none;
+}
+
+.downloadSpinner {
+  animation: downloadSpin 0.8s linear infinite;
+}
+
+.downloadError {
+  color: #ffe1d9;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+@keyframes downloadSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .progressButton {
@@ -693,6 +730,11 @@
     justify-items: start;
   }
 
+  .downloadButton {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
   .progressButton {
     padding: 11px 13px;
     font-size: 0.68rem;
@@ -759,7 +801,12 @@
 @media (prefers-reduced-motion: reduce) {
   .progressButton,
   .signOut,
-  .contactLink {
+  .contactLink,
+  .downloadButton {
     transition: none;
+  }
+
+  .downloadSpinner {
+    animation: none;
   }
 }

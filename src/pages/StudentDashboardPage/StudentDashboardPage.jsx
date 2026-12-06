@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -15,6 +15,7 @@ import {
   FaHome,
   FaMapMarkerAlt,
   FaPoll,
+  FaSpinner,
   FaSignOutAlt,
   FaTimes,
   FaLock,
@@ -22,6 +23,10 @@ import {
 import { schoolData } from "../../data/schoolData";
 import { studentData } from "../../data/studentData";
 import PageFrame from "../../components/PageFrame/PageFrame";
+import {
+  createResultsPdfBlob,
+  downloadResultsPdf,
+} from "../../utils/resultsPdf";
 
 import styles from "./StudentDashboardPage.module.css";
 
@@ -461,7 +466,60 @@ function StudentNavigation({ menuItems, activeSection, onSelect }) {
 
 function StudentResults() {
   const [activeTerm, setActiveTerm] = useState(0);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
+  const [pdfDocument, setPdfDocument] = useState(null);
+  const downloadInProgress = useRef(false);
   const result = studentData.lastSessionResults[activeTerm];
+  const pdfReady = pdfDocument?.term === result.term;
+
+  useEffect(() => {
+    let active = true;
+
+    createResultsPdfBlob({
+      title: "Last Session Results",
+      studentName: studentData.fullName,
+      admissionNumber: studentData.admissionNumber,
+      className: studentData.className,
+      stream: studentData.stream,
+      session: "2025/2026",
+      terms: [result],
+    })
+      .then((blob) => {
+        if (active) setPdfDocument({ term: result.term, blob });
+      })
+      .catch((error) => {
+        console.error("Could not prepare student results PDF.", error);
+        if (active) setDownloadError("The PDF could not be generated. Please try again.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [result]);
+
+  const handleDownload = () => {
+    if (downloadInProgress.current || !pdfReady) return;
+
+    downloadInProgress.current = true;
+    setIsDownloading(true);
+    setDownloadError("");
+
+    try {
+      downloadResultsPdf(
+        pdfDocument.blob,
+        `${studentData.fullName}-${result.term}-results`,
+      );
+    } catch (error) {
+      console.error("Could not download student results PDF.", error);
+      setDownloadError("The PDF could not be generated. Please try again.");
+    } finally {
+      window.setTimeout(() => {
+        downloadInProgress.current = false;
+        setIsDownloading(false);
+      }, 1000);
+    }
+  };
 
   return (
     <section
@@ -474,13 +532,31 @@ function StudentResults() {
           <h2 id="results-title">Last Session Results</h2>
           <p>Amara Eze · {studentData.className} Science</p>
         </div>
-        <button
-          type="button"
-          className="button button-primary"
-          onClick={() => window.print()}
-        >
-          Download Results <FaArrowRight aria-hidden="true" />
-        </button>
+        <div className={styles.downloadAction}>
+          <button
+            type="button"
+            className="button button-primary"
+            onClick={handleDownload}
+            disabled={!pdfReady || isDownloading}
+            aria-busy={!pdfReady || isDownloading}
+          >
+            {!pdfReady || isDownloading ? (
+              <>
+                <FaSpinner className={styles.downloadSpinner} aria-hidden="true" />
+                Preparing PDF...
+              </>
+            ) : (
+              <>
+                Download Results <FaArrowRight aria-hidden="true" />
+              </>
+            )}
+          </button>
+          {downloadError ? (
+            <p className={styles.downloadError} role="alert">
+              {downloadError}
+            </p>
+          ) : null}
+        </div>
       </div>
       <div
         className={styles.termTabs}
@@ -496,7 +572,10 @@ function StudentResults() {
             aria-selected={activeTerm === index}
             aria-controls="results-table-panel"
             className={activeTerm === index ? styles.activeTermTab : ""}
-            onClick={() => setActiveTerm(index)}
+            onClick={() => {
+              setActiveTerm(index);
+              setDownloadError("");
+            }}
           >
             {term.term}
           </button>

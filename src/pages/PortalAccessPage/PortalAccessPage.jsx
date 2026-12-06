@@ -92,8 +92,8 @@ function PortalAccessPage({ role, title }) {
               <p className={styles.demoNote}>
                 Demo portal: any admission number and password will work.
               </p>
-              <Link to="/portal" className={styles.backLink}>
-                Back to all portals
+              <Link to="/" className={styles.backLink}>
+                Back to website
               </Link>
             </form>
           </div>
@@ -115,8 +115,8 @@ function PortalAccessPage({ role, title }) {
                 <Link to={dashboardPath} className="button button-primary">
                   Open dashboard preview
                 </Link>
-                <Link to="/portal" className="button button-secondary">
-                  Back to portals
+                <Link to="/" className="button button-secondary">
+                  Back to website
                 </Link>
               </div>
             </div>

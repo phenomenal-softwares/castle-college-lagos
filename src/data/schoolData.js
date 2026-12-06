@@ -20,7 +20,14 @@ export const schoolData = {
     { label: "Our Campus", to: "/campus" },
     { label: "News", to: "/news" },
     { label: "Contact", to: "/contact" },
-    { label: "Portal", to: "/portal" },
+    {
+      label: "Portal",
+      children: [
+        { label: "Student", to: "/portal/student" },
+        { label: "Staff", to: "/portal/teacher" },
+        { label: "Parent", to: "/portal/parent" },
+      ],
+    },
   ],
   stats: [
     { value: 2500, suffix: "+", label: "Learners cared for" },
@@ -359,7 +366,7 @@ export const schoolData = {
       accent: "teal",
     },
     {
-      title: "Teacher Portal",
+      title: "Staff Portal",
       description:
         "Review lesson plans, class records, notices and collaboration tools for staff.",
       route: "/portal/teacher",
@@ -371,13 +378,6 @@ export const schoolData = {
         "Track academic updates, communication and school events relevant to your family.",
       route: "/portal/parent",
       accent: "gold",
-    },
-    {
-      title: "Admin Portal",
-      description:
-        "Monitor school operations, reports and coordination across the broader system.",
-      route: "/portal/admin",
-      accent: "slate",
     },
   ],
   dashboardCards: {

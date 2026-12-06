@@ -50,7 +50,7 @@ function SiteFooter() {
               <Link to="/admissions">Admissions</Link>
             </li>
             <li>
-              <Link to="/portal">Portal</Link>
+              <Link to="/portal/student">Portal</Link>
             </li>
           </ul>
         </div>

@@ -502,6 +502,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .downloadSpinner {
+    animation: none;
+  }
+}
+
 @media (max-width: 960px) {
   .studentColumns {
     grid-template-columns: 1fr;
@@ -606,6 +612,33 @@
   gap: 10px;
   border: 0;
   cursor: pointer;
+}
+
+.resultsHeading button:disabled {
+  background: #d7dddc;
+  color: #647573;
+  box-shadow: none;
+  cursor: wait;
+}
+
+.downloadAction {
+  flex: 0 0 auto;
+}
+
+.downloadError {
+  margin: 8px 0 0;
+  color: #a52c2c;
+  font-size: 0.78rem;
+}
+
+.downloadSpinner {
+  animation: downloadSpin 0.8s linear infinite;
+}
+
+@keyframes downloadSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .termTabs {
@@ -881,6 +914,10 @@
   .resultsHeading button {
     width: 100%;
     justify-content: center;
+  }
+
+  .downloadAction {
+    width: 100%;
   }
 
   .resultsTableHeading {
