@@ -40,6 +40,7 @@ function getGreeting() {
 }
 
 const initialGreeting = getGreeting();
+const isWeekend = [0, 6].includes(new Date().getDay());
 
 function StudentDashboardPage() {
   const admissionNumber = sessionStorage.getItem("studentAdmissionNumber");
@@ -87,7 +88,9 @@ function StudentPortalDashboard({ admissionNumber }) {
               {greeting}, {studentData.preferredName}!
             </h1>
             <p className={styles.bannerMessage}>
-              Ready for another great day of learning?
+              {isWeekend
+                ? "It’s the weekend, Amara! Take a well-earned break and enjoy time with family and friends."
+                : "Ready for another great day of learning?"}
             </p>
           </div>
           <div className={styles.profileSummary}>
@@ -207,182 +210,210 @@ function StudentPortalDashboard({ admissionNumber }) {
               >
                 {activeSection === "dashboard" ? (
                   <div className={styles.studentWrap}>
-                <div className={styles.studentTopline}>
-                  <div>
-                    <p className="eyebrow">Your school snapshot</p>
-                    <h2>Keep up your great work</h2>
-                  </div>
-                </div>
-
-                <div className={`stats-grid ${styles.studentStats}`}>
-                  {studentData.stats.map((stat) => (
-                    <article
-                      key={stat.label}
-                      className={`stat-card ${styles.studentStat}`}
-                    >
-                      <span>{stat.label}</span>
-                      <strong>{stat.value}</strong>
-                      <small>{stat.detail}</small>
-                    </article>
-                  ))}
-                </div>
-
-                <div className={styles.studentColumns}>
-                  <section
-                    className={styles.dashboardSection}
-                    aria-labelledby="subjects-title"
-                  >
-                    <div className={styles.sectionHeading}>
-                      <div className={styles.headingIcon}>
-                        <FaGraduationCap aria-hidden="true" />
-                      </div>
+                    {isWeekend ? (
+                      <section
+                        className={`${styles.dashboardSection} ${styles.weekendPanel}`}
+                        aria-labelledby="weekend-title"
+                      >
+                        <div className={styles.headingIcon}>
+                          <FaCalendarAlt aria-hidden="true" />
+                        </div>
+                        <div>
+                          <p className="eyebrow">Enjoy your weekend</p>
+                          <h2 id="weekend-title">Take time to recharge</h2>
+                          <p className={styles.weekendCopy}>
+                            School can wait until Monday. Relax, spend time with
+                            the people you care about, and come back ready for a
+                            new week of learning. If you feel like studying, your
+                            E-Library is always there to explore.
+                          </p>
+                        </div>
+                      </section>
+                    ) : (
+                      <>
+                    <div className={styles.studentTopline}>
                       <div>
-                        <p className="eyebrow">Academics</p>
-                        <h2 id="subjects-title">Subject progress</h2>
+                        <p className="eyebrow">Your school snapshot</p>
+                        <h2>Keep up your great work</h2>
                       </div>
-                      <span className={styles.termPill}>
-                        {studentData.term}
-                      </span>
                     </div>
-                    <div className={styles.subjectList}>
-                      {studentData.subjects.map((subject) => (
+
+                    <div className={`stats-grid ${styles.studentStats}`}>
+                      {studentData.stats.map((stat) => (
                         <article
-                          className={styles.subjectItem}
-                          key={subject.name}
+                          key={stat.label}
+                          className={`stat-card ${styles.studentStat}`}
                         >
-                          <div className={styles.subjectDetails}>
-                            <strong>{subject.name}</strong>
-                            <span>{subject.teacher}</span>
-                          </div>
-                          <div className={styles.subjectScore}>
-                            <strong>{subject.score}</strong>
-                            <div
-                              className={styles.progressTrack}
-                              role="progressbar"
-                              aria-label={`${subject.name} progress`}
-                              aria-valuenow={subject.progress}
-                              aria-valuemin="0"
-                              aria-valuemax="100"
-                            >
-                              <span style={{ width: `${subject.progress}%` }} />
-                            </div>
-                          </div>
+                          <span>{stat.label}</span>
+                          <strong>{stat.value}</strong>
+                          <small>{stat.detail}</small>
                         </article>
                       ))}
                     </div>
-                    <div className={styles.profileDetails}>
-                      <span>
-                        <FaCheckCircle aria-hidden="true" /> Class teacher:{" "}
-                        {studentData.classTeacher}
-                      </span>
-                      <span>
-                        <FaMapMarkerAlt aria-hidden="true" />{" "}
-                        {studentData.house}
-                      </span>
-                    </div>
-                  </section>
 
-                  <section
-                    className={styles.dashboardSection}
-                    aria-labelledby="timetable-title"
-                  >
-                    <div className={styles.sectionHeading}>
-                      <div className={styles.headingIcon}>
-                        <FaClock aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="eyebrow">Today</p>
-                        <h2 id="timetable-title">My timetable</h2>
-                      </div>
-                      <span className={styles.todayLabel}>Thursday</span>
-                    </div>
-                    <div className={styles.timetable}>
-                      {studentData.timetable.map((lesson, index) => (
-                        <article
-                          className={styles.lesson}
-                          key={`${lesson.time}-${lesson.subject}`}
-                        >
-                          <span className={styles.lessonTime}>
-                            {lesson.time}
+                    <div className={styles.studentColumns}>
+                      <section
+                        className={styles.dashboardSection}
+                        aria-labelledby="subjects-title"
+                      >
+                        <div className={styles.sectionHeading}>
+                          <div className={styles.headingIcon}>
+                            <FaGraduationCap aria-hidden="true" />
+                          </div>
+                          <div>
+                            <p className="eyebrow">Academics</p>
+                            <h2 id="subjects-title">Subject progress</h2>
+                          </div>
+                          <span className={styles.termPill}>
+                            {studentData.term}
                           </span>
-                          <span
-                            className={styles.lessonDot}
-                            aria-hidden="true"
-                          />
-                          <div>
-                            <strong>{lesson.subject}</strong>
-                            <span>{lesson.room}</span>
-                          </div>
-                          {index === 0 ? (
-                            <span className={styles.nowLabel}>Next</span>
-                          ) : null}
-                        </article>
-                      ))}
-                    </div>
-                  </section>
+                        </div>
+                        <div className={styles.subjectList}>
+                          {studentData.subjects.map((subject) => (
+                            <article
+                              className={styles.subjectItem}
+                              key={subject.name}
+                            >
+                              <div className={styles.subjectDetails}>
+                                <strong>{subject.name}</strong>
+                                <span>{subject.teacher}</span>
+                              </div>
+                              <div className={styles.subjectScore}>
+                                <strong>{subject.score}</strong>
+                                <div
+                                  className={styles.progressTrack}
+                                  role="progressbar"
+                                  aria-label={`${subject.name} progress`}
+                                  aria-valuenow={subject.progress}
+                                  aria-valuemin="0"
+                                  aria-valuemax="100"
+                                >
+                                  <span
+                                    style={{ width: `${subject.progress}%` }}
+                                  />
+                                </div>
+                              </div>
+                            </article>
+                          ))}
+                        </div>
+                        <div className={styles.profileDetails}>
+                          <span>
+                            <FaCheckCircle aria-hidden="true" /> Class teacher:{" "}
+                            {studentData.classTeacher}
+                          </span>
+                          <span>
+                            <FaMapMarkerAlt aria-hidden="true" />{" "}
+                            {studentData.house}
+                          </span>
+                        </div>
+                      </section>
 
-                  <section
-                    className={styles.dashboardSection}
-                    aria-labelledby="notices-title"
-                  >
-                    <div className={styles.sectionHeading}>
-                      <div className={styles.headingIcon}>
-                        <FaBullhorn aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="eyebrow">Stay informed</p>
-                        <h2 id="notices-title">Class notices</h2>
-                      </div>
-                    </div>
-                    <div className={styles.noticeList}>
-                      {studentData.notices.map((notice) => (
-                        <article className={styles.notice} key={notice.title}>
-                          <div>
-                            <span className={styles.noticeTag}>
-                              {notice.tag}
-                            </span>
-                            <h3>{notice.title}</h3>
-                            <p>{notice.detail}</p>
+                      <section
+                        className={styles.dashboardSection}
+                        aria-labelledby="timetable-title"
+                      >
+                        <div className={styles.sectionHeading}>
+                          <div className={styles.headingIcon}>
+                            <FaClock aria-hidden="true" />
                           </div>
-                          <FaArrowRight aria-hidden="true" />
-                        </article>
-                      ))}
-                    </div>
-                  </section>
+                          <div>
+                            <p className="eyebrow">Today</p>
+                            <h2 id="timetable-title">My timetable</h2>
+                          </div>
+                          <span className={styles.todayLabel}>Thursday</span>
+                        </div>
+                        <div className={styles.timetable}>
+                          {studentData.timetable.map((lesson, index) => (
+                            <article
+                              className={styles.lesson}
+                              key={`${lesson.time}-${lesson.subject}`}
+                            >
+                              <span className={styles.lessonTime}>
+                                {lesson.time}
+                              </span>
+                              <span
+                                className={styles.lessonDot}
+                                aria-hidden="true"
+                              />
+                              <div>
+                                <strong>{lesson.subject}</strong>
+                                <span>{lesson.room}</span>
+                              </div>
+                              {index === 0 ? (
+                                <span className={styles.nowLabel}>Next</span>
+                              ) : null}
+                            </article>
+                          ))}
+                        </div>
+                      </section>
 
-                  <section
-                    className={styles.dashboardSection}
-                    aria-labelledby="events-title"
-                  >
-                    <div className={styles.sectionHeading}>
-                      <div className={styles.headingIcon}>
-                        <FaCalendarAlt aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="eyebrow">Mark your calendar</p>
-                        <h2 id="events-title">Upcoming events</h2>
-                      </div>
-                    </div>
-                    <div className={styles.eventList}>
-                      {studentData.events.map((event) => (
-                        <article className={styles.event} key={event.title}>
-                          <div className={styles.eventDate}>
-                            <strong>{event.date}</strong>
-                            <span>{event.month}</span>
+                      <section
+                        className={styles.dashboardSection}
+                        aria-labelledby="notices-title"
+                      >
+                        <div className={styles.sectionHeading}>
+                          <div className={styles.headingIcon}>
+                            <FaBullhorn aria-hidden="true" />
                           </div>
                           <div>
-                            <h3>{event.title}</h3>
-                            <p>{event.time}</p>
+                            <p className="eyebrow">Stay informed</p>
+                            <h2 id="notices-title">Class notices</h2>
                           </div>
-                        </article>
-                      ))}
+                        </div>
+                        <div className={styles.noticeList}>
+                          {studentData.notices.map((notice) => (
+                            <article
+                              className={styles.notice}
+                              key={notice.title}
+                            >
+                              <div>
+                                <span className={styles.noticeTag}>
+                                  {notice.tag}
+                                </span>
+                                <h3>{notice.title}</h3>
+                                <p>{notice.detail}</p>
+                              </div>
+                              <FaArrowRight aria-hidden="true" />
+                            </article>
+                          ))}
+                        </div>
+                      </section>
+
+                      <section
+                        className={styles.dashboardSection}
+                        aria-labelledby="events-title"
+                      >
+                        <div className={styles.sectionHeading}>
+                          <div className={styles.headingIcon}>
+                            <FaCalendarAlt aria-hidden="true" />
+                          </div>
+                          <div>
+                            <p className="eyebrow">Mark your calendar</p>
+                            <h2 id="events-title">Upcoming events</h2>
+                          </div>
+                        </div>
+                        <div className={styles.eventList}>
+                          {studentData.events.map((event) => (
+                            <article className={styles.event} key={event.title}>
+                              <div className={styles.eventDate}>
+                                <strong>{event.date}</strong>
+                                <span>{event.month}</span>
+                              </div>
+                              <div>
+                                <h3>{event.title}</h3>
+                                <p>{event.time}</p>
+                              </div>
+                            </article>
+                          ))}
+                        </div>
+                      </section>
                     </div>
-                  </section>
-                </div>
-                <p className={styles.demoCaption}>
-                  Student portal preview · {schoolData.name} ·{" "}
-                  {studentData.session} academic session
-                </p>
+                      </>
+                    )}
+                    <p className={styles.demoCaption}>
+                      Student portal preview · {schoolData.name} ·{" "}
+                      {studentData.session} academic session
+                    </p>
                   </div>
                 ) : activeSection === "results" ? (
                   <StudentResults />
@@ -435,7 +466,10 @@ function StudentNavigation({ menuItems, activeSection, onSelect }) {
             },
             visible: { opacity: 1, y: 0 },
           }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: "easeOut" }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.2,
+            ease: "easeOut",
+          }}
         >
           <Icon aria-hidden="true" />
           <span>{label}</span>
@@ -482,6 +516,7 @@ function StudentResults() {
       admissionNumber: studentData.admissionNumber,
       className: studentData.className,
       stream: studentData.stream,
+      classTeacher: studentData.classTeacher,
       session: "2025/2026",
       terms: [result],
     })
@@ -490,7 +525,8 @@ function StudentResults() {
       })
       .catch((error) => {
         console.error("Could not prepare student results PDF.", error);
-        if (active) setDownloadError("The PDF could not be generated. Please try again.");
+        if (active)
+          setDownloadError("The PDF could not be generated. Please try again.");
       });
 
     return () => {
@@ -542,7 +578,10 @@ function StudentResults() {
           >
             {!pdfReady || isDownloading ? (
               <>
-                <FaSpinner className={styles.downloadSpinner} aria-hidden="true" />
+                <FaSpinner
+                  className={styles.downloadSpinner}
+                  aria-hidden="true"
+                />
                 Preparing PDF...
               </>
             ) : (

@@ -117,10 +117,15 @@ const dashboardDate = new Intl.DateTimeFormat("en-NG", {
   day: "numeric",
   month: "long",
 }).format(new Date());
+const isWeekend = [0, 6].includes(new Date().getDay());
 
 function getGreeting() {
   const hour = new Date().getHours();
-  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  return hour < 12
+    ? "Good morning"
+    : hour < 17
+      ? "Good afternoon"
+      : "Good evening";
 }
 
 function TeacherDashboardPage() {
@@ -167,8 +172,9 @@ function TeacherDashboardPage() {
                 {getGreeting()}, <span>Mr. Daniel.</span>
               </h1>
               <p className={styles.welcomeMessage}>
-                Your teaching day, at a glance. Here’s what’s happening across
-                your classes.
+                {isWeekend
+                  ? "It’s the weekend. Take a well-deserved break and return refreshed for the week ahead."
+                  : "Your teaching day, at a glance. Here’s what’s happening across your classes."}
               </p>
               <div className={styles.welcomeMeta}>
                 <span>
@@ -194,7 +200,7 @@ function TeacherDashboardPage() {
                 ) : (
                   <img
                     className={styles.teacherAvatar}
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=144&h=144&q=80"
+                    src="https://media.istockphoto.com/id/2261668572/photo/handsome-young-african-man-head-shot-portrait-against-big-window.jpg?s=612x612&w=0&k=20&c=JCJz1EAgWJJFlMUqxSwARMhcOgCk4lWRYL4LSIre904="
                     alt="Mr. Daniel Eze"
                     onError={() => setTeacherPhotoFailed(true)}
                   />
@@ -204,10 +210,12 @@ function TeacherDashboardPage() {
                   <small>Mathematics teacher</small>
                 </span>
               </div>
-              <a className={styles.scheduleButton} href="#today-schedule">
-                View today’s schedule
-                <FaArrowRight aria-hidden="true" />
-              </a>
+              {isWeekend ? null : (
+                <a className={styles.scheduleButton} href="#today-schedule">
+                  View today’s schedule
+                  <FaArrowRight aria-hidden="true" />
+                </a>
+              )}
               <Link className={styles.signOut} to="/portal/teacher">
                 <FaSignOutAlt aria-hidden="true" />
                 Sign out
@@ -216,6 +224,27 @@ function TeacherDashboardPage() {
             <span className={styles.welcomeGlow} aria-hidden="true" />
           </motion.header>
 
+          {isWeekend ? (
+            <motion.section
+              className={`${styles.panel} ${styles.weekendPanel}`}
+              aria-labelledby="weekend-title"
+              variants={itemVariants}
+            >
+              <span className={styles.weekendIcon}>
+                <FaCalendarAlt aria-hidden="true" />
+              </span>
+              <div>
+                <p className={styles.panelEyebrow}>Enjoy your weekend</p>
+                <h2 id="weekend-title">Time to rest and recharge</h2>
+                <p>
+                  There are no classes on today’s dashboard. Enjoy some time
+                  away from the timetable, and your teaching overview will be
+                  ready for the new week.
+                </p>
+              </div>
+            </motion.section>
+          ) : (
+            <>
           <motion.section
             className={styles.statsGrid}
             aria-label="Teaching overview"
@@ -223,21 +252,23 @@ function TeacherDashboardPage() {
             initial="hidden"
             animate="visible"
           >
-            {teachingStats.map(({ label, value, detail, icon: Icon, accent }) => (
-              <motion.article
-                className={styles.statCard}
-                key={label}
-                variants={itemVariants}
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              >
-                <span className={`${styles.statIcon} ${styles[accent]}`}>
-                  <Icon aria-hidden="true" />
-                </span>
-                <span className={styles.statLabel}>{label}</span>
-                <strong className={styles.statValue}>{value}</strong>
-                <span className={styles.statDetail}>{detail}</span>
-              </motion.article>
-            ))}
+            {teachingStats.map(
+              ({ label, value, detail, icon: Icon, accent }) => (
+                <motion.article
+                  className={styles.statCard}
+                  key={label}
+                  variants={itemVariants}
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                >
+                  <span className={`${styles.statIcon} ${styles[accent]}`}>
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className={styles.statLabel}>{label}</span>
+                  <strong className={styles.statValue}>{value}</strong>
+                  <span className={styles.statDetail}>{detail}</span>
+                </motion.article>
+              ),
+            )}
           </motion.section>
 
           <motion.div
@@ -254,7 +285,9 @@ function TeacherDashboardPage() {
             >
               <div className={styles.panelHeading}>
                 <div>
-                  <p className={styles.panelEyebrow}>Teaching plan · First term</p>
+                  <p className={styles.panelEyebrow}>
+                    Teaching plan · First term
+                  </p>
                   <h2 id="schedule-title">Today’s schedule</h2>
                 </div>
                 <span className={styles.panelHeadingIcon}>
@@ -263,9 +296,15 @@ function TeacherDashboardPage() {
               </div>
               <div className={styles.scheduleList}>
                 {todaySchedule.map((lesson) => (
-                  <article className={styles.scheduleItem} key={`${lesson.time}-${lesson.group}`}>
+                  <article
+                    className={styles.scheduleItem}
+                    key={`${lesson.time}-${lesson.group}`}
+                  >
                     <time className={styles.lessonTime}>{lesson.time}</time>
-                    <span className={styles.timelineMarker} aria-hidden="true" />
+                    <span
+                      className={styles.timelineMarker}
+                      aria-hidden="true"
+                    />
                     <div className={styles.lessonDetails}>
                       <h3>{lesson.subject}</h3>
                       <p>
@@ -356,6 +395,8 @@ function TeacherDashboardPage() {
               <span className={styles.encouragementAccent} aria-hidden="true" />
             </motion.aside>
           </motion.div>
+            </>
+          )}
 
           <p className={styles.demoNote}>
             Teacher portal preview <span aria-hidden="true">·</span> Sample data

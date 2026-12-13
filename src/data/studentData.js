@@ -106,6 +106,14 @@ export const studentData = {
   lastSessionResults: [
     {
       term: "First Term",
+      attendance: "58 / 60 school days",
+      punctuality: "Very good",
+      behaviour: "Excellent",
+      classPosition: "4th of 28",
+      classTeacherComment:
+        "Amara is hardworking and contributes thoughtfully in class. She should keep strengthening her study routine.",
+      principalComment:
+        "A commendable term. Continue to show diligence, respect and curiosity.",
       subjects: [
         { name: "English Language", score: 84, grade: "A", remark: "Excellent" },
         { name: "Mathematics", score: 91, grade: "A", remark: "Excellent" },
@@ -120,6 +128,14 @@ export const studentData = {
     },
     {
       term: "Second Term",
+      attendance: "59 / 61 school days",
+      punctuality: "Excellent",
+      behaviour: "Very good",
+      classPosition: "3rd of 28",
+      classTeacherComment:
+        "A focused learner who has made steady progress. More consistent revision will help her excel.",
+      principalComment:
+        "Good progress this term. Maintain your effort and positive conduct.",
       subjects: [
         { name: "English Language", score: 87, grade: "A", remark: "Excellent" },
         { name: "Mathematics", score: 89, grade: "A", remark: "Excellent" },
@@ -134,6 +150,14 @@ export const studentData = {
     },
     {
       term: "Third Term",
+      attendance: "57 / 59 school days",
+      punctuality: "Very good",
+      behaviour: "Excellent",
+      classPosition: "4th of 28",
+      classTeacherComment:
+        "Amara shows resilience and confidence. She is encouraged to apply consistent effort in every subject.",
+      principalComment:
+        "An excellent year of growth. Keep building on these achievements next session.",
       subjects: [
         { name: "English Language", score: 66, grade: "B", remark: "Very good" },
         { name: "Mathematics", score: 74, grade: "A", remark: "Excellent" },

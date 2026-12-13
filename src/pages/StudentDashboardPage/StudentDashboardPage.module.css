@@ -244,6 +244,28 @@
   box-shadow: 0 12px 26px rgba(20, 44, 53, 0.04);
 }
 
+.weekendPanel {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.weekendPanel h2 {
+  margin: 0 0 9px;
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.weekendCopy {
+  max-width: 620px;
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
 .sectionHeading {
   display: flex;
   align-items: center;

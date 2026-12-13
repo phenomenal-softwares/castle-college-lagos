@@ -24,8 +24,8 @@ import {
 
 import styles from "./ParentDashboardPage.module.css";
 
-const parentName = "Mrs. Ijeoma Okafor";
-const parentInitials = "IO";
+const parentName = "Mrs. Ijeoma Eze";
+const parentInitials = "IE";
 
 const dashboardDate = new Intl.DateTimeFormat("en-NG", {
   weekday: "long",
@@ -91,6 +91,7 @@ function ParentDashboardPage() {
       admissionNumber: studentData.admissionNumber,
       className: studentData.className,
       stream: studentData.stream,
+      classTeacher: studentData.classTeacher,
       session: "2025/2026",
       terms: studentData.lastSessionResults,
     })
@@ -99,7 +100,8 @@ function ParentDashboardPage() {
       })
       .catch((error) => {
         console.error("Could not prepare parent results PDF.", error);
-        if (active) setDownloadError("The PDF could not be generated. Please try again.");
+        if (active)
+          setDownloadError("The PDF could not be generated. Please try again.");
       });
 
     return () => {
@@ -189,7 +191,7 @@ function ParentDashboardPage() {
                 ) : (
                   <img
                     className={styles.parentAvatar}
-                    src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=144&h=144&q=80"
+                    src="https://media.istockphoto.com/id/2243309223/photo/portrait-of-young-african-model-with-a-beautiful-makeup-in-studio.jpg?s=612x612&w=0&k=20&c=imb-EjMm4j_k-pyM8v2U1Gc9923yhCxbvb_jZlvyMOc="
                     alt={parentName}
                     onError={() => setParentPhotoFailed(true)}
                   />
@@ -213,7 +215,10 @@ function ParentDashboardPage() {
                 >
                   {!resultsPdf || isDownloadingResults ? (
                     <>
-                      <FaSpinner className={styles.downloadSpinner} aria-hidden="true" />
+                      <FaSpinner
+                        className={styles.downloadSpinner}
+                        aria-hidden="true"
+                      />
                       Preparing PDF...
                     </>
                   ) : (
@@ -244,21 +249,23 @@ function ParentDashboardPage() {
             initial="hidden"
             animate="visible"
           >
-            {overviewCards.map(({ label, value, detail, icon: Icon, accent }) => (
-              <motion.article
-                className={styles.statCard}
-                key={label}
-                variants={itemVariants}
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              >
-                <span className={`${styles.statIcon} ${styles[accent]}`}>
-                  <Icon aria-hidden="true" />
-                </span>
-                <span className={styles.statLabel}>{label}</span>
-                <strong className={styles.statValue}>{value}</strong>
-                <span className={styles.statDetail}>{detail}</span>
-              </motion.article>
-            ))}
+            {overviewCards.map(
+              ({ label, value, detail, icon: Icon, accent }) => (
+                <motion.article
+                  className={styles.statCard}
+                  key={label}
+                  variants={itemVariants}
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                >
+                  <span className={`${styles.statIcon} ${styles[accent]}`}>
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className={styles.statLabel}>{label}</span>
+                  <strong className={styles.statValue}>{value}</strong>
+                  <span className={styles.statDetail}>{detail}</span>
+                </motion.article>
+              ),
+            )}
           </motion.section>
 
           <motion.div
@@ -310,7 +317,11 @@ function ParentDashboardPage() {
                       aria-valuemax="100"
                     >
                       <motion.span
-                        initial={{ width: shouldReduceMotion ? `${subject.progress}%` : 0 }}
+                        initial={{
+                          width: shouldReduceMotion
+                            ? `${subject.progress}%`
+                            : 0,
+                        }}
                         animate={{ width: `${subject.progress}%` }}
                         transition={{
                           duration: shouldReduceMotion ? 0 : 0.65,

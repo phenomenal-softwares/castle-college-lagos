@@ -292,6 +292,41 @@
   padding: 24px;
 }
 
+.weekendPanel {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 170px;
+}
+
+.weekendIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  background: rgba(23, 107, 104, 0.09);
+  color: var(--teal);
+}
+
+.weekendPanel h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.weekendPanel > div > p:last-child {
+  max-width: 620px;
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
 .panelHeading {
   display: flex;
   align-items: center;
