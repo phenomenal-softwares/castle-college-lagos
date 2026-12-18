@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { toast } from "react-toastify";
 import {
   FaArrowRight,
   FaBars,
@@ -525,8 +526,10 @@ function StudentResults() {
       })
       .catch((error) => {
         console.error("Could not prepare student results PDF.", error);
-        if (active)
+        if (active) {
           setDownloadError("The PDF could not be generated. Please try again.");
+          toast.error("We couldn’t prepare your results PDF. Please try again.");
+        }
       });
 
     return () => {
@@ -546,9 +549,11 @@ function StudentResults() {
         pdfDocument.blob,
         `${studentData.fullName}-${result.term}-results`,
       );
+      toast.success("Your results download has started.");
     } catch (error) {
       console.error("Could not download student results PDF.", error);
       setDownloadError("The PDF could not be generated. Please try again.");
+      toast.error("We couldn’t download your results. Please try again.");
     } finally {
       window.setTimeout(() => {
         downloadInProgress.current = false;

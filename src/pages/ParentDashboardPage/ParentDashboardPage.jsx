@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import {
   FaArrowRight,
   FaBell,
@@ -100,8 +101,10 @@ function ParentDashboardPage() {
       })
       .catch((error) => {
         console.error("Could not prepare parent results PDF.", error);
-        if (active)
+        if (active) {
           setDownloadError("The PDF could not be generated. Please try again.");
+          toast.error("We couldn’t prepare the results PDF. Please try again.");
+        }
       });
 
     return () => {
@@ -121,9 +124,11 @@ function ParentDashboardPage() {
         resultsPdf,
         `${studentData.fullName}-last-session-results`,
       );
+      toast.success("Your results download has started.");
     } catch (error) {
       console.error("Could not download parent results PDF.", error);
       setDownloadError("The PDF could not be generated. Please try again.");
+      toast.error("We couldn’t download the results. Please try again.");
     } finally {
       window.setTimeout(() => {
         downloadInProgress.current = false;

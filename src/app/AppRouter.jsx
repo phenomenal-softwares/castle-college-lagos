@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AnimatePresence } from "motion/react";
+import { ToastContainer } from "react-toastify";
 import ScrollToTop from "../components/ScrollToTop/ScrollToTop";
 import SiteHeader from "../components/SiteHeader/SiteHeader";
 import SiteFooter from "../components/SiteFooter/SiteFooter";
@@ -78,6 +79,19 @@ function AppRouter() {
         </main>
         <SiteFooter />
       </div>
+      <ToastContainer
+        position="top-center"
+        style={{ top: "15vh" }}
+        autoClose={4000}
+        newestOnTop
+        closeOnClick
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        toastClassName="castle-toast"
+        progressClassName="castle-toast-progress"
+      />
     </BrowserRouter>
   );
 }

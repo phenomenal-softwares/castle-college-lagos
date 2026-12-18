@@ -1,47 +1,54 @@
-import { useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import { schoolData } from '../../data/schoolData'
-import PageFrame from '../../components/PageFrame/PageFrame'
-import FormField from '../../components/FormField/FormField'
-import { FaExternalLinkAlt, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa'
+import { useState } from "react";
+import { toast } from "react-toastify";
+import { motion, useReducedMotion } from "motion/react";
+import { schoolData } from "../../data/schoolData";
+import PageFrame from "../../components/PageFrame/PageFrame";
+import FormField from "../../components/FormField/FormField";
+import {
+  FaExternalLinkAlt,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+} from "react-icons/fa";
 
-import styles from './ContactPage.module.css'
+import styles from "./ContactPage.module.css";
 
 function ContactPage() {
-  const shouldReduceMotion = useReducedMotion()
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [errors, setErrors] = useState({})
-  const [successMessage, setSuccessMessage] = useState('')
+  const shouldReduceMotion = useReducedMotion();
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState({});
 
   const handleChange = (event) => {
-    const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
-  }
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
 
   const validateForm = () => {
-    const nextErrors = {}
+    const nextErrors = {};
 
-    if (!form.name.trim()) nextErrors.name = 'Please enter your name.'
-    if (!form.email.includes('@')) nextErrors.email = 'Please enter a valid email address.'
-    if (!form.message.trim() || form.message.trim().length < 12) nextErrors.message = 'Please add a short message.'
+    if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+    if (!form.email.includes("@"))
+      nextErrors.email = "Please enter a valid email address.";
+    if (!form.message.trim() || form.message.trim().length < 12)
+      nextErrors.message = "Please add a short message.";
 
-    return nextErrors
-  }
+    return nextErrors;
+  };
 
   const handleSubmit = (event) => {
-    event.preventDefault()
-    const nextErrors = validateForm()
+    event.preventDefault();
+    const nextErrors = validateForm();
 
     if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors)
-      setSuccessMessage('')
-      return
+      setErrors(nextErrors);
+      toast.error("Please correct the highlighted fields and try again.");
+      return;
     }
 
-    setErrors({})
-    setSuccessMessage('This is a demo website, so the message is not delivered to the school. It is only a simulated contact request.')
-    setForm({ name: '', email: '', message: '' })
-  }
+    setErrors({});
+    toast.success("Message sent (demo only).");
+    setForm({ name: "", email: "", message: "" });
+  };
 
   return (
     <PageFrame className={styles.page}>
@@ -74,7 +81,10 @@ function ContactPage() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.1 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.4,
+                delay: shouldReduceMotion ? 0 : 0.1,
+              }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
             >
               <div className="icon-wrap">
@@ -88,7 +98,10 @@ function ContactPage() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.4,
+                delay: shouldReduceMotion ? 0 : 0.2,
+              }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
             >
               <div className="icon-wrap">
@@ -106,7 +119,10 @@ function ContactPage() {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.1 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.45,
+              delay: shouldReduceMotion ? 0 : 0.1,
+            }}
           >
             <h3>Send a message</h3>
             <p className="demo-note">Demo contact form only.</p>
@@ -135,12 +151,13 @@ function ContactPage() {
                 onChange={handleChange}
                 placeholder="How can we help?"
               />
-              {errors.message ? <small className="field-error">{errors.message}</small> : null}
+              {errors.message ? (
+                <small className="field-error">{errors.message}</small>
+              ) : null}
             </label>
             <button type="submit" className="button button-primary">
               Send demo message
             </button>
-            {successMessage ? <p className="success-message">{successMessage}</p> : null}
           </motion.form>
         </div>
       </section>
@@ -187,7 +204,7 @@ function ContactPage() {
         </div>
       </motion.section>
     </PageFrame>
-  )
+  );
 }
 
-export default ContactPage
+export default ContactPage;
