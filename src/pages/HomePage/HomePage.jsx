@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { schoolData } from '../../data/schoolData'
+import { formatNewsDate, newsData } from '../../data/newsData'
 import PageFrame from '../../components/PageFrame/PageFrame'
 import SectionHeader from '../../components/SectionHeader/SectionHeader'
 import AnimatedStat from '../../components/AnimatedStat/AnimatedStat'
@@ -181,6 +182,45 @@ function HomePage() {
       <section className="content-section">
         <div className="container">
           <SectionHeader
+            eyebrow="Our facilities"
+            title="Spaces that help every learner thrive"
+            text="From hands-on discovery to creative expression, our campus gives students room to explore their interests and grow."
+          />
+          <div className={styles.facilityPreviewGrid}>
+            {schoolData.facilities.slice(0, 3).map((facility, index) => (
+              <motion.article
+                key={facility.name}
+                className={styles.facilityPreviewCard}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.45,
+                  delay: shouldReduceMotion ? 0 : index * 0.1,
+                }}
+                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+              >
+                <div className={styles.facilityPreviewImage}>
+                  <img src={facility.image} alt={facility.name} loading="lazy" />
+                </div>
+                <div className={styles.facilityPreviewCopy}>
+                  <h3>{facility.name}</h3>
+                  <p>{facility.description}</p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+          <div className={styles.facilityAction}>
+            <Link to="/campus" className="button button-primary">
+              Explore our facilities <FaArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section">
+        <div className="container">
+          <SectionHeader
             eyebrow="Admissions journey"
             title="A simple, welcoming process for parents"
           />
@@ -234,17 +274,51 @@ function HomePage() {
         <div className="container">
           <SectionHeader eyebrow="Latest news" title="School updates and community highlights" />
           <div className="news-grid">
-            {schoolData.news.slice(0, 3).map((story) => (
-              <article key={story.title} className="news-card">
-                <span className="tag">{story.category}</span>
-                <h3>{story.title}</h3>
-                <p>{story.excerpt}</p>
-                <small>{story.date}</small>
-              </article>
+            {newsData.slice(0, 3).map((story) => (
+              <Link
+                key={story.id}
+                to={`/news/${story.id}`}
+                className="news-card-link"
+                aria-label={`Read ${story.title}`}
+              >
+                <article className="news-card">
+                  <img className="news-card-image" src={story.imageUrl} alt="" />
+                  <div className="news-card-copy">
+                    <div className="news-card-meta">
+                      <span className="tag">{story.category}</span>
+                      <time dateTime={story.date}>{formatNewsDate(story.date)}</time>
+                    </div>
+                    <h3>{story.title}</h3>
+                    <span className="news-card-read-more">Read story <span aria-hidden="true">→</span></span>
+                  </div>
+                </article>
+              </Link>
             ))}
           </div>
         </div>
       </section>
+
+      <motion.section
+        className={`content-section ${styles.admissionsCta}`}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+      >
+        <div className={`container ${styles.admissionsCtaInner}`}>
+          <div className={styles.admissionsCtaCopy}>
+            <p className={styles.admissionsCtaEyebrow}>Your next chapter</p>
+            <h2>Ready to grow with Castle Royal?</h2>
+            <p>
+              Explore our admissions process, key requirements and how to get
+              started for the upcoming school session.
+            </p>
+          </div>
+          <Link to="/admissions" className={`button button-primary ${styles.admissionsCtaButton}`}>
+            Explore admissions <FaArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </motion.section>
     </PageFrame>
   )
 }

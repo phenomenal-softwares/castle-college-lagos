@@ -1,30 +1,44 @@
-import { Link } from 'react-router-dom'
-import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa'
-import { schoolData } from '../../data/schoolData'
-import styles from './SiteFooter.module.css'
+import { Link } from "react-router-dom";
+import {
+  FaEnvelope,
+  FaFacebookF,
+  FaInstagram,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaWhatsapp,
+} from "react-icons/fa";
+import { schoolData } from "../../data/schoolData";
+import styles from "./SiteFooter.module.css";
 
-const currentYear = new Date().getFullYear()
+const currentYear = new Date().getFullYear();
 
 function SiteFooter() {
   return (
-    <footer className={`${styles.footer} site-footer`}>
-      <div className="container footer-grid">
+    <footer className={styles.footer}>
+      <div className={`container ${styles.footerGrid}`}>
         <div>
-          <div className="brand footer-brand">
-            <span className="brand-mark">CR</span>
+          <div className={styles.footerBrand}>
+            <img
+              src="/logo.png"
+              alt="Castle Royal Logo"
+              className={styles.logo}
+              width={48}
+              height={48}
+            />
             <span>
               <strong>{schoolData.name}</strong>
               <small>{schoolData.motto}</small>
             </span>
           </div>
-          <p className="footer-copy">
-            A fictional demonstration website created for a school portfolio project in Lagos, Nigeria.
+          <p className={styles.footerCopy}>
+            A fictional secondary school website project developed for
+            educational purposes.
           </p>
         </div>
 
         <div>
           <h3>Visit</h3>
-          <ul className="footer-list">
+          <ul className={styles.footerList}>
             <li>
               <FaMapMarkerAlt /> {schoolData.address}
             </li>
@@ -39,7 +53,7 @@ function SiteFooter() {
 
         <div>
           <h3>Quick links</h3>
-          <ul className="footer-list">
+          <ul className={styles.footerList}>
             <li>
               <Link to="/about">About</Link>
             </li>
@@ -57,21 +71,34 @@ function SiteFooter() {
 
         <div>
           <h3>Connect</h3>
-          <div className="social-row">
-            <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
+          <div className={styles.socialRow}>
+            <a
+              href="https://www.facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+            >
               <FaFacebookF />
             </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
               <FaInstagram />
             </a>
           </div>
         </div>
       </div>
-      <div className="footer-bottom">
-        <div className="container">
-          <p>
-            © {currentYear} {schoolData.name}. Demonstration website.{' '}
-            <span className={styles.creditDivider}>|</span> Website by{' '}
+      <div className={styles.footerBottom}>
+        <div className={`container ${styles.footerBottomInner}`}>
+          <p className={styles.footerLegal}>
+            © {currentYear} {schoolData.name}.{" "}
+            <span>Demonstration website.</span>
+          </p>
+          <p className={styles.footerCredit}>
+            <span>Developed by</span>
             <a
               className={styles.creatorLink}
               href={schoolData.creator.website}
@@ -93,7 +120,7 @@ function SiteFooter() {
         <FaWhatsapp aria-hidden="true" />
       </a>
     </footer>
-  )
+  );
 }
 
-export default SiteFooter
+export default SiteFooter;

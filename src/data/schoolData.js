@@ -114,6 +114,20 @@ export const schoolData = {
         "https://media.istockphoto.com/id/111897534/photo/an-empty-computer-training-classroom-with-blue-mouse-pad.jpg?s=612x612&w=0&k=20&c=HiG_ENyouWn-AKEMNXQ8TpZrYdejIQeSJOtMVk_SmKs=",
     },
     {
+      name: "Multipurpose Hall",
+      description:
+        "A versatile space for assemblies, performances, debates, and school-wide events.",
+      image:
+        "https://media.istockphoto.com/id/2180593627/photo/theater-audience-with-a-view-from-above-with-almost-all-the-seats-occupied.jpg?s=612x612&w=0&k=20&c=AJVTCIDj8N0d83c4-KIVhrcjw9IkTorXCn1hj18oIE0=",
+    },
+    {
+      name: "School Bus & Transport",
+      description:
+        "Safe, reliable transport for learners commuting to and from school and off-campus events.",
+      image:
+        "https://media.istockphoto.com/id/2224159452/photo/mobile-county-public-school-system-school-buses-at-tanner-williams-elementary-school-in.jpg?s=612x612&w=0&k=20&c=ENxoJA81UdPSIKo9CDlzgij7K-oxilEm5v1kAZpFAhA=",
+    },
+    {
       name: "Science Resource Centre",
       description:
         "Purpose-built science spaces where learners observe concepts through demonstration and guided practice.",
@@ -146,7 +160,7 @@ export const schoolData = {
       description:
         "A first-response health space and wellness support that prioritises learner safety and care.",
       image:
-        "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80",
+        "https://media.istockphoto.com/id/2228425556/photo/sunlight-illuminating-empty-hospital-bed-with-iv-stand-in-modern-patient-room.jpg?s=612x612&w=0&k=20&c=N8mVJS8N2iSBO7EHDRhpqFZ83vJDnoubAIhGQL2xldU=",
     },
   ],
   testimonials: [
@@ -201,10 +215,10 @@ export const schoolData = {
       tag: "Learning",
     },
     {
-      title: "School community",
+      title: "School garden",
       image:
-        "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-      tag: "Community",
+        "https://media.istockphoto.com/id/2251501723/photo/a-focused-young-child-works-the-soil-in-a-lush-garden-carefully-tending-plants-with-a-small.jpg?s=612x612&w=0&k=20&c=Rhm8NDIgWseD5fHjwl1lmpAlW8IrCOyGn2X9My_YylY=",
+      tag: "Gardening",
     },
   ],
   homeHighlights: [
@@ -325,36 +339,6 @@ export const schoolData = {
       question: "Which academic session are applications for?",
       answer:
         "Admissions enquiries are open for the 2026/2027 academic session.",
-    },
-  ],
-  news: [
-    {
-      title: "Admissions open for the 2026/2027 academic session",
-      category: "Announcements",
-      excerpt:
-        "Parents are invited to schedule a campus visit and learn about our application process for JSS 1 to SS 1.",
-      date: "12 Sept 2026",
-    },
-    {
-      title: "Science Week inspires curiosity and practical learning",
-      category: "Academics",
-      excerpt:
-        "Students showcased projects, experiments and collaborative ideas across the STEM curriculum.",
-      date: "02 Aug 2026",
-    },
-    {
-      title: "Inter-house sports ignite school spirit and teamwork",
-      category: "Events",
-      excerpt:
-        "A memorable week of competition, resilience and school pride culminated in an exciting finale.",
-      date: "18 Jul 2026",
-    },
-    {
-      title: "Parents’ forum highlights communication and partnership",
-      category: "Announcements",
-      excerpt:
-        "School leadership and families engaged on learner support, progress and responsible digital habits.",
-      date: "04 Jun 2026",
     },
   ],
   portalCards: [

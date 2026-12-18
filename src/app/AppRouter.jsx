@@ -8,6 +8,7 @@ import AboutPage from "../pages/AboutPage/AboutPage";
 import AcademicsPage from "../pages/AcademicsPage/AcademicsPage";
 import AdmissionsPage from "../pages/AdmissionsPage/AdmissionsPage";
 import NewsPage from "../pages/NewsPage/NewsPage";
+import NewsDetailPage from "../pages/NewsPage/NewsDetailPage";
 import OurCampusPage from "../pages/OurCampusPage/OurCampusPage";
 import ContactPage from "../pages/ContactPage/ContactPage";
 import PortalAccessPage from "../pages/PortalAccessPage/PortalAccessPage";
@@ -38,6 +39,7 @@ function AppRouter() {
               />
               <Route path="/news" element={<NewsPage />} />
               <Route path="/news/" element={<NewsPage />} />
+              <Route path="/news/:id" element={<NewsDetailPage />} />
               <Route
                 path="/gallery"
                 element={<Navigate to="/campus" replace />}

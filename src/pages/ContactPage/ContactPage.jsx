@@ -1,12 +1,14 @@
 import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { schoolData } from '../../data/schoolData'
 import PageFrame from '../../components/PageFrame/PageFrame'
 import FormField from '../../components/FormField/FormField'
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa'
+import { FaExternalLinkAlt, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from 'react-icons/fa'
 
 import styles from './ContactPage.module.css'
 
 function ContactPage() {
+  const shouldReduceMotion = useReducedMotion()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [successMessage, setSuccessMessage] = useState('')
@@ -53,30 +55,59 @@ function ContactPage() {
       <section className="content-section">
         <div className="container contact-grid">
           <div className="contact-cards">
-            <article className="info-card compact-card">
+            <motion.article
+              className="info-card compact-card"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            >
               <div className="icon-wrap">
                 <FaMapMarkerAlt />
               </div>
               <h3>Address</h3>
               <p>{schoolData.address}</p>
-            </article>
-            <article className="info-card compact-card">
+            </motion.article>
+            <motion.article
+              className="info-card compact-card"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.1 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            >
               <div className="icon-wrap">
                 <FaPhoneAlt />
               </div>
               <h3>Call us</h3>
               <p>{schoolData.phone}</p>
-            </article>
-            <article className="info-card compact-card">
+            </motion.article>
+            <motion.article
+              className="info-card compact-card"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.2 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            >
               <div className="icon-wrap">
                 <FaEnvelope />
               </div>
               <h3>Email</h3>
               <p>{schoolData.email}</p>
-            </article>
+            </motion.article>
           </div>
 
-          <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
+          <motion.form
+            className="enquiry-form"
+            onSubmit={handleSubmit}
+            noValidate
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: shouldReduceMotion ? 0 : 0.1 }}
+          >
             <h3>Send a message</h3>
             <p className="demo-note">Demo contact form only.</p>
             <FormField
@@ -110,9 +141,51 @@ function ContactPage() {
               Send demo message
             </button>
             {successMessage ? <p className="success-message">{successMessage}</p> : null}
-          </form>
+          </motion.form>
         </div>
       </section>
+
+      <motion.section
+        className={`content-section ${styles.locationSection}`}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+      >
+        <div className={`container ${styles.locationPanel}`}>
+          <div className={styles.locationHeader}>
+            <div className={styles.locationIntro}>
+              <p className={styles.locationEyebrow}>
+                <FaMapMarkerAlt aria-hidden="true" />
+                Lagos location preview
+              </p>
+              <h2 className={styles.locationTitle}>Find us in Lekki</h2>
+              <p className={styles.locationDescription}>
+                Explore our sample location in Lekki, Lagos. This map is a
+                location preview for the demonstration website.
+              </p>
+            </div>
+            <a
+              className={`button button-secondary ${styles.mapLink}`}
+              href="https://www.google.com/maps/search/?api=1&query=6.4474%2C3.4702"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in Google Maps
+              <FaExternalLinkAlt aria-hidden="true" />
+            </a>
+          </div>
+          <div className={styles.mapFrame}>
+            <iframe
+              src="https://www.google.com/maps?q=6.4474%2C3.4702&z=14&output=embed"
+              title="Sample location in Lekki, Lagos"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </motion.section>
     </PageFrame>
   )
 }

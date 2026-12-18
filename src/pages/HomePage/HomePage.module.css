@@ -222,11 +222,137 @@
   font-size: 1.3rem;
 }
 
+.facilityPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.facilityPreviewCard {
+  overflow: hidden;
+  border: 1px solid rgba(20, 44, 53, 0.07);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 14px 28px rgba(20, 44, 53, 0.06);
+  transition: box-shadow 220ms ease;
+}
+
+.facilityPreviewCard:hover {
+  box-shadow: 0 20px 36px rgba(20, 44, 53, 0.12);
+}
+
+.facilityPreviewImage {
+  height: 230px;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.facilityPreviewImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.facilityPreviewCard:hover .facilityPreviewImage img {
+  transform: scale(1.04);
+}
+
+.facilityPreviewCopy {
+  padding: 22px 20px 24px;
+}
+
+.facilityPreviewCopy h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.facilityPreviewCopy p {
+  margin: 0;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+.facilityAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.facilityAction a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.admissionsCta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(217, 182, 109, 0.18), transparent 24rem),
+    linear-gradient(125deg, #142c35, #1a454a);
+}
+
+.admissionsCtaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.admissionsCtaCopy {
+  max-width: 720px;
+}
+
+.admissionsCtaEyebrow {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.admissionsCtaCopy h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.admissionsCtaCopy > p:last-child {
+  max-width: 58ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+}
+
+.admissionsCtaButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
 @media (max-width: 980px) {
   .photoGrid,
   .teacherGrid,
-  .eventGrid {
+  .eventGrid,
+  .facilityPreviewGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admissionsCtaInner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
   }
 }
 
@@ -246,8 +372,29 @@
 
   .photoGrid,
   .teacherGrid,
-  .eventGrid {
+  .eventGrid,
+  .facilityPreviewGrid {
     grid-template-columns: 1fr;
+  }
+
+  .facilityPreviewImage {
+    height: 220px;
+  }
+
+  .facilityAction a,
+  .admissionsCtaButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facilityPreviewCard,
+  .facilityPreviewImage img {
+    transition: none;
+  }
+
+  .facilityPreviewCard:hover .facilityPreviewImage img {
+    transform: none;
   }
 }
 
