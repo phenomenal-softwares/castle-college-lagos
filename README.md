@@ -23,6 +23,57 @@ A responsive school website and portal demonstration for Castle Royal College in
 - **CSS Modules and CSS** for component and site styling.
 - **Motion** for interface animation.
 
+## Color palette
+
+The primary palette is defined in [`src/index.css`](src/index.css) as reusable CSS variables.
+
+### Core colors
+
+| Role | Hex code | Usage |
+| --- | --- | --- |
+| Primary / Navy | `#142C35` | Main text, headings, header elements and dark backgrounds. |
+| Secondary / Teal | `#176B68` | Buttons, links, icon backgrounds, highlights and secondary gradients. |
+| Accent / Gold | `#D9B66D` | Eyebrows, links, tags and primary button accents. |
+| Background / Ivory | `#F8F6F0` | Page, section and form backgrounds. |
+| Secondary text / Slate | `#52636A` | Supporting text and descriptions. |
+| Neutral / White | `#FFFFFF` | Cards, text on dark backgrounds and neutral surfaces. |
+
+### Supporting colors
+
+| Hex code | Usage |
+| --- | --- |
+| `#F0C678` | Lighter gold used in gradients and selected highlights. |
+| `#FFDC94` | Light gold footer accent. |
+| `#174E50` | Deep teal used in dashboard gradients. |
+| `#49A28C` | Soft teal used in dashboard progress and gradient accents. |
+| `#88D3AE` | Positive status and attendance indicator. |
+| `#E8CA85` | Warm gold text accent in the dashboards. |
+| `#53739A` | Blue subject/category accent. |
+| `#9B762E` | Brown-gold subject/category accent. |
+| `#765D85` | Purple subject/category accent. |
+| `#78878B` | Muted gray-blue label accent. |
+| `#899599` | Muted dashboard text and secondary labels. |
+| `#F3EAD4` | Warm ivory highlight background. |
+| `#FBF8F0` | Light warm panel background. |
+| `#81652F` | Dark gold text used on warm-highlight panels. |
+| `#A13B3B` | Form and validation error text. |
+| `#A52C2C` | Dashboard warning and negative status text. |
+| `#25D366` | WhatsApp brand green. |
+| `#1EBE5D` | WhatsApp hover green. |
+
+### PDF report palette
+
+Generated sample PDF report cards use a small additional palette:
+
+| Hex code | Usage |
+| --- | --- |
+| `#527078` | PDF secondary text. |
+| `#F3F6F3` | PDF alternate row and panel fill. |
+| `#DFE7E4` | PDF borders and dividers. |
+| `#D9A441` | PDF gold accent. |
+| `#A83F3F` | PDF warning and failure text. |
+| `#9AA9A8` | PDF muted progress and chart line. |
+
 ## Dependencies
 
 ### Runtime
