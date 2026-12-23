@@ -151,4 +151,6 @@ Before using this project with real school or student information, connect it to
 
 ## Authorship
 
-**Author:** Abiodun Ojo | **Company:** PHENOMENAL SOFTWARES NIG. LTD | **Date:** 20 December 2026
+- **Author:** Abiodun Ojo
+- **Company:** PHENOMENAL SOFTWARES NIG. LTD (RC 9615166)
+- **Date:** December 20, 2026
